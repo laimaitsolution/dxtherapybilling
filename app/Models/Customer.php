@@ -12,6 +12,13 @@ class Customer extends Model
         'mobile',
         'email',
         'address',
+        'age',
+        'gender',
+        'date_of_joining',
+    ];
+
+    protected $casts = [
+        'date_of_joining' => 'date',
     ];
 
     public function therapyInvoices(): HasMany

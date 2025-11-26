@@ -37,7 +37,14 @@ class CustomerController extends Controller
             'mobile' => 'required|string|unique:customers,mobile|max:20',
             'email' => 'nullable|email|max:255',
             'address' => 'nullable|string',
+            'age' => 'nullable|integer|min:0|max:120',
+            'gender' => 'nullable|in:male,female,other',
+            'date_of_joining' => 'nullable|date',
         ]);
+
+        if (empty($validated['date_of_joining'])) {
+            $validated['date_of_joining'] = now()->toDateString();
+        }
 
         Customer::create($validated);
 
@@ -63,7 +70,14 @@ class CustomerController extends Controller
             'mobile' => 'required|string|unique:customers,mobile,' . $customer->id . '|max:20',
             'email' => 'nullable|email|max:255',
             'address' => 'nullable|string',
+            'age' => 'nullable|integer|min:0|max:120',
+            'gender' => 'nullable|in:male,female,other',
+            'date_of_joining' => 'nullable|date',
         ]);
+
+        if (empty($validated['date_of_joining'])) {
+            $validated['date_of_joining'] = now()->toDateString();
+        }
 
         $customer->update($validated);
 

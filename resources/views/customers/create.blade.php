@@ -33,6 +33,35 @@
             </div>
 
             <div class="mb-3">
+                <label for="age" class="form-label">Age</label>
+                <input type="number" class="form-control @error('age') is-invalid @enderror" id="age" name="age" value="{{ old('age') }}" min="0" max="120">
+                @error('age')
+                    <div class="invalid-feedback">{{ $message }}</div>
+                @enderror
+            </div>
+
+            <div class="mb-3">
+                <label for="gender" class="form-label">Gender</label>
+                <select class="form-select @error('gender') is-invalid @enderror" id="gender" name="gender">
+                    <option value="">-- Select Gender --</option>
+                    <option value="male" {{ old('gender') === 'male' ? 'selected' : '' }}>Male</option>
+                    <option value="female" {{ old('gender') === 'female' ? 'selected' : '' }}>Female</option>
+                    <option value="other" {{ old('gender') === 'other' ? 'selected' : '' }}>Other</option>
+                </select>
+                @error('gender')
+                    <div class="invalid-feedback">{{ $message }}</div>
+                @enderror
+            </div>
+
+            <div class="mb-3">
+                <label for="date_of_joining" class="form-label">Date of Joining</label>
+                <input type="date" class="form-control @error('date_of_joining') is-invalid @enderror" id="date_of_joining" name="date_of_joining" value="{{ old('date_of_joining') }}">
+                @error('date_of_joining')
+                    <div class="invalid-feedback">{{ $message }}</div>
+                @enderror
+            </div>
+
+            <div class="mb-3">
                 <label for="address" class="form-label">Address</label>
                 <textarea class="form-control @error('address') is-invalid @enderror" id="address" name="address" rows="3">{{ old('address') }}</textarea>
                 @error('address')

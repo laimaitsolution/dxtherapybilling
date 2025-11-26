@@ -49,6 +49,7 @@
                         <th>Mobile</th>
                         <th>Email</th>
                         <th>Address</th>
+                        <th>Date of Joined</th>
                         <th>Actions</th>
                     </tr>
                 </thead>
@@ -60,6 +61,7 @@
                             <td>{{ $customer->mobile }}</td>
                             <td>{{ $customer->email ?? 'N/A' }}</td>
                             <td>{{ Str::limit($customer->address, 30) ?? 'N/A' }}</td>
+                            <td>{{ $customer->date_of_joining ? $customer->date_of_joining->format('d M Y') : 'N/A' }}</td>
                             <td>
                                 <a href="{{ route('customers.show', $customer) }}" class="btn btn-sm btn-info">
                                     <i class="bi bi-eye"></i>
